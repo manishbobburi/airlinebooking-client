@@ -1,10 +1,8 @@
-import React from 'react'
+import React from 'react';
+import { FromToSelector } from './components';
 
 function App(props) {
-  return (
-    <div className='text-red-400 text-center'>App</div>
-  )
+  return <div></div>;
 }
-
 
 export default App;
