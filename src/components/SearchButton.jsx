@@ -6,7 +6,7 @@ function SearchButton() {
     <div>
       <button
         onClick={() => console.log('hello')}
-        className="font-sans text-xl flex items-center gap-2 px-5 py-5 bg-blue-900 text-white rounded-2xl"
+        className="font-sans text-xl flex items-center gap-2 px-5 py-5 mt-5 bg-blue-900 text-white rounded-2xl"
       >
         <IoSearch size={25} />
         Search Flight
