@@ -6,8 +6,8 @@ function getDuration(x, y) {
   const totalMinutes = Math.floor(ms / 60000);
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
-  return formatHHMM(hours, minutes);
-}
+  return `${String(hours).padStart(2, '0')}h:${String(minutes).padStart(2, '0')}m`;
+};
 
 function getHHMMTime(timestamp) {
   const hours = timestamp.getHours();
