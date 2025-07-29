@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 
-import { useFetch } from '../../hooks';
+import { useFetch } from '../../../hooks';
 
-import FlightCard from './components/FlightCard';
+import FlightCard from './FlightCard';
 
 function SearchResults() {
   const [searchResults, setSearchResults] = useState([]);
@@ -26,7 +26,7 @@ function SearchResults() {
   return (
     <div className="container mx-auto px-4 md:px-20 lg:px-40">
       {searchResults.map((data) => (
-        <FlightCard key={data.id} flight={data} onViewDetails={(flight) => console.log(flight)} />
+        <FlightCard key={data.id} flight={data} />
       ))}
     </div>
   );
