@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { format } from 'date-fns';
 import companyLogo from '../../../assets/aa.webp';
 import TravlerInfoForm from './TravelerForm';
 import useFetch from '../../../hooks/useFetch';
 import PriceInfoCard from './PriceInfoCard';
 import { timeUtils } from '../../../utils/';
-import { format } from 'date-fns';
+import Button from '../../../components/Button';
 
 function ReviewFlight( {id} ) {
   const {data, loading, error} = useFetch("http://localhost:3000/api/v1/flights/" + id); 
@@ -28,7 +30,6 @@ function ReviewFlight( {id} ) {
   
   const arrivalTime = new Date(flight.arrivalTime);
   const departureTime = new Date(flight.departureTime);
-
 
   return (
     <div className="flex items-start justify-between border m-5 rounded-2xl border-gray-300">
@@ -79,6 +80,7 @@ function ReviewFlight( {id} ) {
           </div>
         </div>
         <TravlerInfoForm/>
+        <Button label="Continue" className='bg-gray-500 text-xl text-white px-5 py-3 ml-10 mb-10 hover:bg-gray-400 transition duration-200'/>
       </div>
       <div className='p-10 w-1/4'> 
         <PriceInfoCard baseFare={flight.price}/>
