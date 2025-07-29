@@ -1,7 +1,16 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import { FaArrowRightArrowLeft } from 'react-icons/fa6';
+import { useFetch } from '../hooks';
+import AirportSearch from './AirportSearch';
 
 function FromToSelector(props) {
+  const [airports, setAirports] = useState([]);
+  const { data, loading, error } = useFetch('http://localhost:3000/api/v1/airports');
+
+  useEffect(() => {
+    setAirports(data?.data);
+  }, [data]);
+
   return (
     <div className="flex items-center gap-5">
       {/* From */}
@@ -9,9 +18,8 @@ function FromToSelector(props) {
         <h3 className="font-medium text-xl text-blue-900">From</h3>
         <div className="bg-gray-100 rounded-2xl px-5 py-5">
           <p className="font-medium text-xl text-blue-900">
-            Hyderabad,<span>HYD</span>
+            <AirportSearch airports={airports} />           
           </p>
-          <p className="text-gray-500">Rajiv Gandhi International Airport</p>
         </div>
       </div>
 
@@ -23,9 +31,8 @@ function FromToSelector(props) {
         <h3 className="font-medium text-xl text-blue-900">To</h3>
         <div className="bg-gray-100 rounded-2xl px-5 py-5">
           <p className="font-medium text-xl text-blue-900">
-            Delhi,<span>DEL</span>
+            <AirportSearch airports={airports} />
           </p>
-          <p className="text-gray-500">Indira Gandhi International Airport</p>
         </div>
       </div>
     </div>
