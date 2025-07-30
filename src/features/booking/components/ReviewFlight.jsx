@@ -8,8 +8,8 @@ import PriceInfoCard from './PriceInfoCard';
 import { timeUtils } from '../../../utils/';
 import Button from '../../../components/Button';
 
-function ReviewFlight( {id} ) {
-  const {data, loading, error} = useFetch("http://localhost:3000/api/v1/flights/" + id); 
+function ReviewFlight({ id }) {
+  const { data, loading, error } = useFetch('http://localhost:3000/api/v1/flights/' + id);
   const [flight, setFlight] = useState({});
   const { airplaneDetail, departureAirport, arrivalAirport } = flight;
 
@@ -19,31 +19,34 @@ function ReviewFlight( {id} ) {
       console.log(data);
     }
   }, [data]);
-  
+
   if (error) {
     return <div>Error Occured</div>;
   }
-  
+
   if (loading) {
     return <div>Loading...</div>;
   }
-  
+
   const arrivalTime = new Date(flight.arrivalTime);
   const departureTime = new Date(flight.departureTime);
 
   return (
     <div className="flex items-start justify-between border m-5 rounded-2xl border-gray-300">
-      <div >
+      <div>
         <div className="m-10 border border-gray-300 p-5 rounded-2xl">
           <div className="flex flex-col">
             <div className="font-semibold text-xl mb-3 truncate">
-              <span>{departureAirport?.cityDetail?.name}</span> - <span>{arrivalAirport?.cityDetail?.name}</span>
+              <span>{departureAirport?.cityDetail?.name}</span> -{' '}
+              <span>{arrivalAirport?.cityDetail?.name}</span>
             </div>
             <div className="flex gap-2 mb-5">
               <div className="px-2 bg-orange-200">
                 {/* <p className="font-medium">{departureTime ? format(new Date(departureTime), "EEEE, MMM d") : Not}</p> */}
               </div>
-              <h3 className="text-gray-700">Duration: {timeUtils.getDuration(arrivalTime, departureTime)}</h3>
+              <h3 className="text-gray-700">
+                Duration: {timeUtils.getDuration(arrivalTime, departureTime)}
+              </h3>
             </div>
           </div>
 
@@ -56,15 +59,19 @@ function ReviewFlight( {id} ) {
               <h3 className="font-bold w-20">American Airlines</h3>
               <h3 className="text-gray-700">{flight.flightNumber}</h3>
               <div className="h-7 border-2 border-gray-400 rounded-2xl px-2">
-                <h3 className="font-semibold text-[15px] text-gray-500">{airplaneDetail?.modelNum}</h3>
+                <h3 className="font-semibold text-[15px] text-gray-500">
+                  {airplaneDetail?.modelNum}
+                </h3>
               </div>
             </div>
           </div>
 
           <div>
-            <div className='bg-gray-100 p-5 rounded-2xl'>
+            <div className="bg-gray-100 p-5 rounded-2xl">
               <div className="flex space-x-1">
-                <p className="font-sans font-bold">{timeUtils.getHHMMTime(departureTime)} · {departureAirport?.cityDetail?.name} .</p>
+                <p className="font-sans font-bold">
+                  {timeUtils.getHHMMTime(departureTime)} · {departureAirport?.cityDetail?.name} .
+                </p>
                 <p className="text-gray-700"> {departureAirport?.name}</p>
               </div>
 
@@ -73,17 +80,22 @@ function ReviewFlight( {id} ) {
               </div>
 
               <div className="flex space-x-1">
-                <p className="font-sans font-bold">{timeUtils.getHHMMTime(arrivalTime)} · {arrivalAirport?.cityDetail?.name} .</p>
+                <p className="font-sans font-bold">
+                  {timeUtils.getHHMMTime(arrivalTime)} · {arrivalAirport?.cityDetail?.name} .
+                </p>
                 <p className="text-gray-700"> {arrivalAirport?.name}</p>
               </div>
             </div>
           </div>
         </div>
-        <TravlerInfoForm/>
-        <Button label="Continue" className='bg-gray-500 text-xl text-white px-5 py-3 ml-10 mb-10 hover:bg-gray-400 transition duration-200'/>
+        <TravlerInfoForm />
+        <Button
+          label="Continue"
+          className="bg-gray-500 text-xl text-white px-5 py-3 ml-10 mb-10 hover:bg-gray-400 transition duration-200"
+        />
       </div>
-      <div className='p-10 w-1/4'> 
-        <PriceInfoCard baseFare={flight.price}/>
+      <div className="p-10 w-1/4">
+        <PriceInfoCard baseFare={flight.price} />
       </div>
     </div>
   );
