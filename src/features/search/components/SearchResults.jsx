@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import { useFetch } from '../../../hooks';
 
@@ -6,8 +7,15 @@ import FlightCard from './FlightCard';
 
 function SearchResults() {
   const [searchResults, setSearchResults] = useState([]);
+  const [searchParams] = useSearchParams();
 
-  const { data, loading, error } = useFetch('http://localhost:3000/api/v1/flights');
+  const itinerary = searchParams.get('itinerary');
+  const departure = searchParams.get('departure');
+  const [day, month, year] = departure.split('/');
+
+  const { data, loading, error } = useFetch(
+    `http://localhost:3000/api/v1/flights?trips=${itinerary}&departure=${year}-${month}-${day}`
+  );
 
   useEffect(() => {
     if (data) {
@@ -21,6 +29,10 @@ function SearchResults() {
 
   if (loading) {
     return <div>Loading...</div>;
+  }
+
+  if (searchResults.length === 0) {
+    return <div>No flights found</div>;
   }
 
   return (
