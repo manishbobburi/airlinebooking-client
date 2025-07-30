@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
-function AirportSearch({airports}) {
+function AirportSearch({ airports, onSelect }) {
   const [query, setQuery] = useState('');
   const [filteredAirports, setFilteredAirports] = useState([]);
 
@@ -14,13 +14,17 @@ function AirportSearch({airports}) {
     }
 
     const filtered = airports.filter(
-      (airport) => airport.cityDetail.name.toLowerCase().startsWith(input.toLowerCase()) || airport.code.toLowerCase().startsWith(input.toLowerCase()) || airport.name.toLowerCase().startsWith(input.toLowerCase())
+      (airport) =>
+        airport.cityDetail.name.toLowerCase().startsWith(input.toLowerCase()) ||
+        airport.code.toLowerCase().startsWith(input.toLowerCase()) ||
+        airport.name.toLowerCase().startsWith(input.toLowerCase())
     );
     setFilteredAirports(filtered);
   }
 
   function handleSelect(airport) {
-    setQuery(`${airport.name} - ${airport.code}`);
+    setQuery(`${airport.cityDetail.name} - ${airport.name}`);
+    onSelect(`${airport.code}`);
     setFilteredAirports([]);
   }
 
@@ -42,7 +46,7 @@ function AirportSearch({airports}) {
               className="p-2 hover:bg-gray-100 cursor-pointer border border-gray-300 rounded m-0.5"
             >
               {airport.cityDetail.name} - {airport.code}
-              <div className='text-sm text-gray-500'>{airport.name}</div>
+              <div className="text-sm text-gray-500">{airport.name}</div>
             </li>
           ))}
         </ul>
