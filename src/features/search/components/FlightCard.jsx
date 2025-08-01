@@ -1,15 +1,18 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import companyLogo from '../../../assets/aa.webp';
 import { timeUtils } from '../../../utils/';
 
-function FlightCard({ flight, onViewDetails }) {
+function FlightCard({ flight }) {
   const { airplaneDetail, departureAirport, arrivalAirport } = flight;
 
   const arrivalTime = new Date(flight.arrivalTime);
   const departureTime = new Date(flight.departureTime);
 
+  const navigate = useNavigate();
+
   return (
-    <div className="flex justify-between px-10 py-15 m-5 rounded-2xl shadow-xl bg-[#FAFAF7]">
+    <div className="flex justify-between px-10 py-15 m-5 rounded-2xl shadow-xl bg-white">
       <div className="flex items-center gap-4 p-1">
         <div className="w-16 h-16 flex items-center justify-center bg-gray-100 rounded-xl">
           <img
@@ -51,8 +54,8 @@ function FlightCard({ flight, onViewDetails }) {
 
       <div className="">
         <button
-          onClick={() => onViewDetails(flight)}
-          className="font-sans text-xl px-5 py-2 mt-5 bg-blue-900 text-white rounded-2xl"
+          onClick={() => navigate(`/reviewDetails/${flight.id}`)}
+          className="font-sans text-md px-5 py-2 mt-5 bg-blue-900 text-white rounded"
         >
           View Details
         </button>
