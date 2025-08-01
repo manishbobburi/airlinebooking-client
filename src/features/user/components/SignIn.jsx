@@ -1,0 +1,55 @@
+import React, { useState } from 'react';
+import axios from 'axios';
+import Button from '../../../components/Button';
+
+function SignIn() {
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+        const response = await axios.post("http://localhost:3001/api/v1/user/signin", formData);
+        localStorage.setItem("JWT-token", response?.data?.data);
+    } catch(error) {
+        console.log(error.response.data.error.explanation);
+    }
+  };
+
+  return (
+    <div className="h-screen flex items-center justify-center bg-gray-100">
+      <form onSubmit={handleSubmit} className="max-w-md w-full p-6 border border-gray-400 rounded-xl shadow space-y-4 bg-white">
+        <h2 className="text-2xl font-bold text-center">Sign In</h2>
+        
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          onChange={handleChange}
+          required
+          className="w-full border border-gray-400  px-3 py-2 rounded"
+        />
+        
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          onChange={handleChange}
+          required
+          className="w-full border border-gray-400 px-3 py-2 rounded"
+        />
+        
+        <Button label="SIGN IN" handleChange={handleSubmit}/>
+      </form>
+    </div>
+  );
+}
+
+export default SignIn;
