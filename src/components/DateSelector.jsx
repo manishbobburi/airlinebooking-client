@@ -1,14 +1,22 @@
 import React, { useState } from 'react';
 import { DayPicker } from 'react-day-picker';
-import { format } from 'date-fns';
+import { format, parse } from 'date-fns';
 import { IoCalendarOutline } from 'react-icons/io5';
 import 'react-day-picker/dist/style.css';
 
-function DateSelector(props) {
-  const [departureDate, setDepartureDate] = useState(null);
-  const [returnDate, setReturnDate] = useState(null);
+function DateSelector({ searchData, onChange }) {
+  const parsedDate = searchData.departure && parse(searchData.departure, 'dd/MM/yyyy', new Date());
+
   const [showDepartureCalendar, setShowDepartureCalendar] = useState(false);
-  const [showReturnCalendar, setShowReturnCalendar] = useState(false);
+
+  const handleSelect = (date) => {
+    if (!date) return;
+    setShowDepartureCalendar(false);
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+    onChange('departure', `${day}/${month}/${year}`);
+  };
 
   return (
     <div className="flex items-center gap-5">
@@ -19,11 +27,11 @@ function DateSelector(props) {
           <div className="bg-gray-100 rounded-2xl px-5 py-5">
             <div className="flex flex-row">
               <p className="text-xl text-gray-900">
-                {departureDate ? format(departureDate, 'MMMM d, yyyy') : 'Add date'}
+                {parsedDate ? format(parsedDate, 'MMMM d, yyyy') : 'Add date'}
               </p>
               <IoCalendarOutline className="mt-1 ml-25 text-2xl" />
             </div>
-            <p className="text-gray-500">{departureDate ? format(departureDate, 'eeee') : '-'}</p>
+            <p className="text-gray-500">{parsedDate ? format(parsedDate, 'eeee') : '-'}</p>
           </div>
         </div>
         {showDepartureCalendar && (
@@ -33,43 +41,8 @@ function DateSelector(props) {
           >
             <DayPicker
               mode="single"
-              selected={departureDate}
-              onSelect={(date) => {
-                setDepartureDate(date);
-                setShowDepartureCalendar(false);
-              }}
-              disabled={{ before: new Date() }}
-            />
-          </div>
-        )}
-      </div>
-
-      {/* Return Date */}
-      <div className="w-[300px]">
-        <h3 className="font-medium text-xl text-blue-900">Return</h3>
-        <div onClick={() => setShowReturnCalendar(true)}>
-          <div className="bg-gray-100 rounded-2xl px-5 py-5">
-            <div className="flex flex-row">
-              <p className="text-xl text-gray-900">
-                {returnDate ? format(returnDate, 'MMMM d, yyyy') : 'Add date'}
-              </p>
-              <IoCalendarOutline className="mt-1 ml-25 text-2xl" />
-            </div>
-            <p className="text-gray-500">{returnDate ? format(returnDate, 'eeee') : '-'}</p>
-          </div>
-        </div>
-        {showReturnCalendar && (
-          <div
-            className="absolute z-10 mt-2 bg-white shadow-lg rounded-xl p-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <DayPicker
-              mode="single"
-              selected={returnDate}
-              onSelect={(date) => {
-                setReturnDate(date);
-                setShowReturnCalendar(false);
-              }}
+              selected={parsedDate}
+              onSelect={handleSelect}
               disabled={{ before: new Date() }}
             />
           </div>
