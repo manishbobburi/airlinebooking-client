@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { format } from 'date-fns';
 import companyLogo from '../../../assets/aa.webp';
 import TravlerInfoForm from './TravelerForm';
@@ -8,28 +8,30 @@ import PriceInfoCard from './PriceInfoCard';
 import { timeUtils } from '../../../utils/';
 import Button from '../../../components/Button';
 
-function ReviewFlight({ id }) {
-  const { data, loading, error } = useFetch('http://localhost:3000/api/v1/flights/' + id);
-  const [flight, setFlight] = useState({});
-  const { airplaneDetail, departureAirport, arrivalAirport } = flight;
-
+function ReviewFlight() {
+  const { id } = useParams();
+  const { data, loading, error } = useFetch('http://localhost:3001/flightService/api/v1/flights/' + id);
+  const [flight, setFlight] = useState(null);
+  
   useEffect(() => {
     if (data) {
       setFlight(data);
-      console.log(data);
     }
   }, [data]);
-
+  
+  
   if (error) {
     return <div>Error Occured</div>;
   }
-
-  if (loading) {
+  
+  if (loading || !flight) {
     return <div>Loading...</div>;
   }
+  
+  const { airplaneDetail, departureAirport, arrivalAirport } = flight;
 
-  const arrivalTime = new Date(flight.arrivalTime);
-  const departureTime = new Date(flight.departureTime);
+  const arrivalTime = flight.arrivalTime ?  new Date(flight.arrivalTime) : null;
+  const departureTime = flight.departureTime ? new Date(flight.departureTime): null;
 
   return (
     <div className="flex items-start justify-between border m-5 rounded-2xl border-gray-300">
@@ -42,7 +44,7 @@ function ReviewFlight({ id }) {
             </div>
             <div className="flex gap-2 mb-5">
               <div className="px-2 bg-orange-200">
-                {/* <p className="font-medium">{departureTime ? format(new Date(departureTime), "EEEE, MMM d") : Not}</p> */}
+                <p className="font-medium">{departureTime ? format(new Date(departureTime), "EEEE, MMM d") : "N/A"}</p>
               </div>
               <h3 className="text-gray-700">
                 Duration: {timeUtils.getDuration(arrivalTime, departureTime)}
