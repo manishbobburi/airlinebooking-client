@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import axios from 'axios';
 
 function useFetch(url) {
   const [data, setData] = useState(null);
@@ -8,15 +9,15 @@ function useFetch(url) {
   useEffect(() => {
     let isMounted = true;
 
-    async function fetchData() {
+  async  function fetchData() {
       try {
-        const res = await fetch(url);
-        if (!res.ok) {
-          throw new Error('Network respoonse was not ok');
-        }
-        const json = await res.json();
+        const res = await axios.get(url, {
+          headers: {
+            'x-access-token': localStorage.getItem('JWT-token'),
+          },
+        });
         if (isMounted) {
-          setData(json);
+          setData(res.data);
           setLoading(false);
         }
       } catch (error) {
