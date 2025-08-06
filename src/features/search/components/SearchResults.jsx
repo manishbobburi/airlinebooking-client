@@ -14,7 +14,7 @@ function SearchResults() {
   const [day, month, year] = departure.split('/');
 
   const { data, loading, error } = useFetch(
-    `http://localhost:3000/api/v1/flights?trips=${itinerary}&departure=${year}-${month}-${day}`
+    `http://localhost:3001/flightService/api/v1/flights?trips=${itinerary}&departure=${year}-${month}-${day}`
   );
 
   useEffect(() => {
