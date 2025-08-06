@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import Button from '../../../components/Button';
 
 function SignIn() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from || "/";
+
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -18,6 +24,7 @@ function SignIn() {
     try {
         const response = await axios.post("http://localhost:3001/api/v1/user/signin", formData);
         localStorage.setItem("JWT-token", response?.data?.data);
+        navigate(from, { replace: true })
     } catch(error) {
         console.log(error.response.data.error.explanation);
     }
