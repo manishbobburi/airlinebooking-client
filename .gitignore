@@ -10,6 +10,7 @@ lerna-debug.log*
 structure.bash
 card.png
 node_modules
+.env
 dist
 dist-ssr
 *.local
