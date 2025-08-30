@@ -15,7 +15,7 @@ function PaymentType() {
   };
 
   return (
-    <div className='flex items-center w-fit  rounded border border-blue-600'>
+    <div className='flex items-center w-fit  rounded border border-blue-600 mx-5'>
         {
           Object.entries(ENUMS.PAYMENT_METHODS).map(([key, mode]) => (
             <Button key={key}
