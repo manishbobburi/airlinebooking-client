@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 import axios from 'axios';
 import Button from '../../../components/Button';
+import { loginSuccess } from "../authSlice";
 
 function SignIn() {
   const navigate = useNavigate();
   const location = useLocation();
+  const dispatch = useDispatch();
 
   const from = location.state?.from || "/";
 
@@ -23,10 +26,20 @@ function SignIn() {
     e.preventDefault();
     try {
         const response = await axios.post("http://localhost:3001/api/v1/user/signin", formData);
-        localStorage.setItem("JWT-token", response?.data?.data);
-        navigate(from, { replace: true })
+
+        const { id, email, jwt } = response?.data?.data;
+
+        localStorage.setItem("auth", JSON.stringify({ user: { id, email }, token: jwt }));
+
+        dispatch(loginSuccess({
+          user: {id, email},
+          token: jwt,
+        }));
+
+        navigate(from, { replace: true });
+        
     } catch(error) {
-        console.log(error.response.data.error.explanation);
+        console.log(error.response?.data?.error?.explanation || error.message);
     }
   };
 
