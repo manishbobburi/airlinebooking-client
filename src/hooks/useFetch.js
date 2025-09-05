@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import axios from 'axios';
 
 function useFetch(url) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const token = useSelector((state) => state.auth.token);
 
   useEffect(() => {
     let isMounted = true;
@@ -13,7 +15,7 @@ function useFetch(url) {
       try {
         const res = await axios.get(url, {
           headers: {
-            'x-access-token': localStorage.getItem('JWT-token'),
+            'x-access-token': token,
           },
         });
         if (isMounted) {
