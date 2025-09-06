@@ -1,18 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import { format } from 'date-fns';
+
 import companyLogo from '../../../assets/aa.webp';
 import TravlerInfoForm from './TravelerForm';
 import useFetch from '../../../hooks/useFetch';
 import PriceInfoCard from './PriceInfoCard';
 import { timeUtils } from '../../../utils/';
 import Button from '../../../components/Button';
+import initiateBooking from '../initiateBooking';
 
 function ReviewFlight() {
   const { id } = useParams();
-  const { data, loading, error } = useFetch('http://localhost:3001/flightService/api/v1/flights/' + id);
   const [flight, setFlight] = useState(null);
-  
+  const [traveler, setTraveler] = useState(null);
+  const navigate = useNavigate();
+  const userId = useSelector((state) => state.auth.user.id);
+  const { data, loading, error } = useFetch('http://localhost:3001/flightService/api/v1/flights/' + id);
+
   useEffect(() => {
     if (data) {
       setFlight(data);
@@ -90,9 +96,13 @@ function ReviewFlight() {
             </div>
           </div>
         </div>
-        <TravlerInfoForm />
+        <TravlerInfoForm setTraveler={setTraveler}/>
         <Button
           label="Continue"
+          handleChange={() => {
+            initiateBooking(data, traveler, userId);
+            navigate("/payment");
+          }}
           className="bg-gray-500 text-xl text-white px-5 py-3 ml-10 mb-10 hover:bg-gray-400 transition duration-200"
         />
       </div>
