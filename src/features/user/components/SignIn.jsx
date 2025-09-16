@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import axios from 'axios';
 import Button from '../../../components/Button';
-import { loginSuccess } from "../authSlice";
+import { loginSuccess } from "../store/authSlice";
 
 function SignIn() {
   const navigate = useNavigate();
