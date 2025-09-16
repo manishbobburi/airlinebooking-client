@@ -9,14 +9,14 @@ import useFetch from '../../../hooks/useFetch';
 import PriceInfoCard from './PriceInfoCard';
 import { timeUtils } from '../../../utils/';
 import Button from '../../../components/Button';
-import initiateBooking from '../initiateBooking';
+import initiateBooking from '../services/initiateBooking';
 
 function ReviewFlight() {
   const { id } = useParams();
   const [flight, setFlight] = useState(null);
   const [traveler, setTraveler] = useState(null);
   const navigate = useNavigate();
-  const userId = useSelector((state) => state.auth.user.id);
+  const auth = useSelector((state) => state.auth);
   const { data, loading, error } = useFetch('http://localhost:3001/flightService/api/v1/flights/' + id);
 
   useEffect(() => {
@@ -99,9 +99,9 @@ function ReviewFlight() {
         <TravlerInfoForm setTraveler={setTraveler}/>
         <Button
           label="Continue"
-          handleChange={() => {
-            initiateBooking(data, traveler, userId);
-            navigate("/payment");
+          handleChange={async () => {
+            const booking = await initiateBooking(data, traveler, auth.user.id, auth.token);
+            navigate(`/payments/${booking?.data?.data?.booking.id}/${booking?.data?.data?.booking.totalCost}`);
           }}
           className="bg-gray-500 text-xl text-white px-5 py-3 ml-10 mb-10 hover:bg-gray-400 transition duration-200"
         />
