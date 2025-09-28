@@ -2,6 +2,9 @@ import React, {useState, useEffect} from 'react';
 import { FaArrowRightArrowLeft } from 'react-icons/fa6';
 import { useFetch } from '../hooks';
 import AirportSearch from './AirportSearch';
+import heroWorld from "../assets/hero-world.png";
+import fromImg from "../assets/from-flight.82a0a4cc.svg"
+import toImg from "../assets/to-flight.024189d2.svg"
 
 function FromToSelector({ onChange }) {
   const [airports, setAirports] = useState([]);
@@ -12,25 +15,24 @@ function FromToSelector({ onChange }) {
   }, [data?.data]);
 
   return (
-    <div className="flex items-center gap-5">
-      {/* From */}
-      <div className="w-[300px]">
-        <h3 className="font-medium text-xl text-blue-900">From</h3>
-        <div className="bg-gray-100 rounded-2xl px-5 py-5">
-          <AirportSearch airports={airports} onSelect={(airport) => onChange('from', airport)} />
-        </div>
+    <div className="flex">
+      <div className="flex rounded-lg rounded-r-none shadow px-3 py-1 w-[300px] border border-gray-300">
+        <img src={fromImg} alt="from" className="" />
+        <AirportSearch
+          airports={airports}
+          onSelect={(airport) => onChange('from', airport)}
+          from="From where?"
+        />
       </div>
 
-      {/* Icon */}
-      <FaArrowRightArrowLeft className="text-3xl mt-5" />
-
-      {/* To */}
-      <div className="w-[300px]">
-        <h3 className="font-medium text-xl text-blue-900">To</h3>
-        <div className="bg-gray-100 rounded-2xl px-5 py-5">
-          <AirportSearch airports={airports} onSelect={(airport) => onChange('to', airport)} />
-        </div>
-      </div>
+      <div className="flex shadow px-3 py-1 w-[300px] border border-gray-300">
+        <img src={toImg} alt="from" className="" />
+        <AirportSearch
+          airports={airports}
+          onSelect={(airport) => onChange('from', airport)}
+          from="Where to?"
+        />
+    </div>
     </div>
   );
 }
