@@ -1,8 +1,6 @@
 import React, {useState, useEffect} from 'react';
-import { FaArrowRightArrowLeft } from 'react-icons/fa6';
 import { useFetch } from '../hooks';
 import AirportSearch from './AirportSearch';
-import heroWorld from "../assets/hero-world.png";
 import fromImg from "../assets/from-flight.82a0a4cc.svg"
 import toImg from "../assets/to-flight.024189d2.svg"
 
@@ -15,8 +13,8 @@ function FromToSelector({ onChange }) {
   }, [data?.data]);
 
   return (
-    <div className="flex">
-      <div className="flex rounded-lg rounded-r-none shadow px-3 py-1 w-[300px] border border-gray-300">
+    <div className="grid grid-cols-1 gap-y-2 lg:flex lg:gap-6">
+      <div className="flex rounded-lg sm:min-w-5xs lg:min-w-3xs shadow px-3 py-1 border border-gray-300">
         <img src={fromImg} alt="from" className="" />
         <AirportSearch
           airports={airports}
@@ -25,11 +23,11 @@ function FromToSelector({ onChange }) {
         />
       </div>
 
-      <div className="flex shadow px-3 py-1 w-[300px] border border-gray-300">
+      <div className="flex rounded-lg sm:min-w-5xs lg:min-w-3xs shadow px-3 py-1 border border-gray-300">
         <img src={toImg} alt="from" className="" />
         <AirportSearch
           airports={airports}
-          onSelect={(airport) => onChange('from', airport)}
+          onSelect={(airport) => onChange('to', airport)}
           from="Where to?"
         />
     </div>
