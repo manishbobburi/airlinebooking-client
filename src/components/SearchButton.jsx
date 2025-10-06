@@ -1,6 +1,4 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { IoSearch } from 'react-icons/io5';
 
 function SearchButton({ data }) {
   const navigate = useNavigate();
@@ -17,10 +15,9 @@ function SearchButton({ data }) {
     <div>
       <button
         onClick={handleClick}
-        className="font-sans text-xl flex items-center gap-2 px-5 py-5 mt-5 bg-blue-900 text-white rounded-2xl"
+        className="font-sans text-xl px-5 py-3 rounded-lg bg-blue-700 text-white cursor-pointer hover:bg-blue-600 transition-colors"
       >
-        <IoSearch size={25} />
-        Search Flight
+        Search
       </button>
     </div>
   );
