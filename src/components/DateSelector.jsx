@@ -33,17 +33,17 @@ function DateSelector({ searchData, onChange }) {
 
   return (
     <div
-      className="flex items-center w-[300px] border border-gray-300 cursor-pointer"
+      className="sm:min-w-5xs lg:min-w-3xs rounded-lg flex items-center border border-gray-300 shadow cursor-pointer"
       onClick={() => setShowDepartureCalendar(true)}
     >
       
       <IoCalendarOutline className="text-xl text-gray-500 m-2 mr-3" />
-      <p className="text-gray-600 p-3  text-lg">{parsedDate ? format(parsedDate, 'MMM d yyyy') : 'Depart'}</p>
+      <p className={`p-3 text-lg ${parsedDate ? 'text-black' : 'text-gray-500'}`}>{parsedDate ? format(parsedDate, 'MMM d yyyy') : 'Departure'}</p>
 
       {showDepartureCalendar && (
         <div
           ref={calendarRef}
-          className="absolute top-75 text-black z-10 shadow-sm w-[300px] rounded-xl p-2 bg-white"
+          className="absolute z-10 shadow-xl rounded-xl p-2 bg-white"
           onClick={(e) => e.stopPropagation()}
         >
           <DayPicker

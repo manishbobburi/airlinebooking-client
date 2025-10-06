@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-function AirportSearch({ airports, onSelect }) {
+function AirportSearch({ airports, onSelect, from }) {
   const [query, setQuery] = useState('');
   const [filteredAirports, setFilteredAirports] = useState([]);
 
@@ -29,13 +29,13 @@ function AirportSearch({ airports, onSelect }) {
   }
 
   return (
-    <div className="relative w-full max-w-md mx-auto">
+    <div className="relative w-full max-w-md ">
       <input
         type="text"
         value={query}
         onChange={handleInputChange}
-        placeholder="City or airport"
-        className="w-full p-2 rounded text-black text-lg outline-none border border-gray-300"
+        placeholder={from}
+        className="bg-transparent w-full p-2 rounded text-lg outline-none"
       />
       {filteredAirports.length > 0 && (
         <ul className="absolute w-full bg-white shadow-md rounded mt-1 z-10 max-h-60 overflow-y-auto">

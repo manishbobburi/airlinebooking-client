@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { FromToSelector, DateSelector, SearchButton, TripTypeSelector } from './index';
+import { useState } from 'react';
+import { FromToSelector, DateSelector, SearchButton } from './index';
 
 function FlightSearchBox() {
   const [searchData, setSearchData] = useState({
@@ -16,20 +16,12 @@ function FlightSearchBox() {
   }
 
   return (
-    <div className="py-40 px-20">
-      <div className="bg-[#98A1BC] mx-auto px-10 py-5 rounded-2xl shadow-md space-y-4">
-        {/* First Row */}
-        <div className="flex flex-col md:flex-row items-center justify-between">
+    <div className="sm:px-8 md:px-16 flex justify-center">
+        <div className="w-full max-w-5xl px-4 py-5 md:px-10 md:py-6 grid grid-cols-1 gap-2 lg:flex lg:gap-6">
           <FromToSelector onChange={handleChange} />
           <DateSelector searchData={searchData} onChange={handleChange} />
           <SearchButton data={searchData} />
         </div>
-
-        {/* Second Row */}
-        <div className="">
-          <TripTypeSelector />
-        </div>
-      </div>
     </div>
   );
 }
