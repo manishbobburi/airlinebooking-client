@@ -66,7 +66,7 @@ function SignIn() {
           className="w-full border border-gray-400 px-3 py-2 rounded"
         />
         
-        <Button label="SIGN IN" handleChange={handleSubmit}/>
+        <Button label="Sign In" handleChange={handleSubmit}/>
       </form>
     </div>
   );

@@ -8,7 +8,7 @@ function ProtectedRoutes({ children }) {
 
     if(!token || tokenUtils.isTokenExpired(token)) {
         localStorage.removeItem("auth");
-        return <Navigate to="/signin" replace state={{from: location}}/>
+        return <Navigate to="/signIn" replace state={{from: location}}/>
     }
 
     return children;
