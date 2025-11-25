@@ -1,8 +1,11 @@
 import React from 'react';
-import { FromToSelector } from './components';
+import { RouterProvider } from 'react-router-dom';
+import router from './routes/router';
 
-function App(props) {
-  return <div></div>;
+function App() {
+  return <div>
+    <RouterProvider router={router}/>
+  </div>;
 }
 
 export default App;
